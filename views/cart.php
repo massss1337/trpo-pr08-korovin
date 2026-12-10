@@ -37,4 +37,5 @@
     </div>
     <p>Всего товаров: <strong><?= e($cart['count']) ?></strong></p>
     <p>Итого: <strong><?= e(money($cart['total'])) ?></strong></p>
+    <p><a href="/checkout">Оформить заказ</a></p>
 <?php endif; ?>

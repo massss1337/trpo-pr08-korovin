@@ -25,3 +25,6 @@ table { width: 100%; border-collapse: collapse; background: white; }
 th, td { padding: 9px; border-bottom: 1px solid #dfe6f0; text-align: left; }
 .table-scroll { overflow-x: auto; }
 .notice { padding: 10px; background: #e8f0fc; border-radius: 8px; }
+
+.error { color: #9c2929; }
+.checkout-form { display: grid; max-width: 460px; }

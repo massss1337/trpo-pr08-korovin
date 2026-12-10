@@ -6,7 +6,9 @@ final class View
 {
     public function __construct(
         private readonly string $directory,
-        private readonly string $storeName
+        private readonly string $storeName,
+        private readonly int $cartCount,
+        private readonly ?string $flash
     ) {
     }
 
@@ -14,6 +16,8 @@ final class View
     {
         http_response_code($status);
         $storeName = $this->storeName;
+        $cartCount = $this->cartCount;
+        $flash = $this->flash;
         $templatePath = $this->directory . '/' . $template . '.php';
 
         require $this->directory . '/layout.php';

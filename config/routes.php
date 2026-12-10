@@ -31,3 +31,12 @@ function addCatalogRoutes(array $routes, App\Controller\CatalogController $catal
     $routes['/product']['GET'] = [$catalog, 'show'];
     return $routes;
 }
+
+function addCartRoutes(array $routes, App\Controller\CartController $cart): array
+{
+    $routes['/cart']['GET'] = [$cart, 'index'];
+    $routes['/cart/add']['POST'] = [$cart, 'add'];
+    $routes['/cart/update']['POST'] = [$cart, 'update'];
+    $routes['/cart/remove']['POST'] = [$cart, 'remove'];
+    return $routes;
+}

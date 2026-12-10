@@ -26,25 +26,20 @@ function loadRoutes(string $path, array $controllers): array
     return $routes;
 }
 
-function addCatalogRoutes(array $routes, App\Controller\CatalogController $catalog): array
-{
+function addShopRoutes(
+    array $routes,
+    App\Controller\CatalogController $catalog,
+    App\Controller\CartController $cart,
+    App\Controller\CheckoutController $checkout
+): array {
     $routes['/product']['GET'] = [$catalog, 'show'];
-    return $routes;
-}
-
-function addCartRoutes(array $routes, App\Controller\CartController $cart): array
-{
     $routes['/cart']['GET'] = [$cart, 'index'];
     $routes['/cart/add']['POST'] = [$cart, 'add'];
     $routes['/cart/update']['POST'] = [$cart, 'update'];
     $routes['/cart/remove']['POST'] = [$cart, 'remove'];
-    return $routes;
-}
-
-function addCheckoutRoutes(array $routes, App\Controller\CheckoutController $checkout): array
-{
     $routes['/checkout']['GET'] = [$checkout, 'show'];
     $routes['/checkout']['POST'] = [$checkout, 'create'];
     $routes['/checkout/success']['GET'] = [$checkout, 'success'];
+
     return $routes;
 }

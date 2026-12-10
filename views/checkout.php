@@ -4,7 +4,7 @@
     <p class="error" role="alert"><?= e($data['errors']['form']) ?></p>
 <?php endif; ?>
 <form class="checkout-form" action="/checkout" method="post" novalidate>
-    <input type="hidden" name="csrf_token" value="<?= e($data['csrfToken']) ?>">
+    <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
     <label>Имя
         <input type="text" name="name" value="<?= e($data['values']['name'] ?? '') ?>" required>
         <?php if (isset($data['errors']['name'])): ?>

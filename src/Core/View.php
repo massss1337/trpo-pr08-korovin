@@ -8,7 +8,8 @@ final class View
         private readonly string $directory,
         private readonly string $storeName,
         private readonly int $cartCount,
-        private readonly ?string $flash
+        private readonly ?string $flash,
+        private readonly Csrf $csrf
     ) {
     }
 
@@ -18,6 +19,7 @@ final class View
         $storeName = $this->storeName;
         $cartCount = $this->cartCount;
         $flash = $this->flash;
+        $csrfToken = $this->csrf->token;
         $templatePath = $this->directory . '/' . $template . '.php';
 
         require $this->directory . '/layout.php';

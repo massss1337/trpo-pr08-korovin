@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Core\Csrf;
 use App\Core\View;
 use App\Model\Order;
 use App\Repository\OrderRepository;
@@ -19,7 +20,7 @@ final class CheckoutController
         private readonly OrderValidator $validator,
         private readonly OrderRepository $orders,
         private readonly ErrorController $error,
-        private readonly string $csrfToken
+        private readonly Csrf $csrf
     ) {
     }
 
@@ -42,8 +43,7 @@ final class CheckoutController
             return;
         }
 
-        $token = $_POST['csrf_token'] ?? null;
-        if (!is_string($token) || !hash_equals($this->csrfToken, $token)) {
+        if (!$this->csrf->matches($_POST['csrf_token'] ?? null)) {
             $this->renderForm($summary['total'], [], [
                 'form' => 'Обнови форму и повтори отправку.',
             ], 403);
@@ -119,7 +119,6 @@ final class CheckoutController
             'cartTotal' => $total,
             'values' => $values,
             'errors' => $errors,
-            'csrfToken' => $this->csrfToken,
         ], $status);
     }
 }

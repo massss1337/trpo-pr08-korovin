@@ -16,6 +16,7 @@
                         <td><?= e(money($row['product']->price)) ?></td>
                         <td>
                             <form action="/cart/update" method="post">
+                                <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
                                 <input type="hidden" name="product_id" value="<?= e($row['product']->id) ?>">
                                 <input type="number" name="qty" min="1" step="1" required
                                     aria-label="Количество для <?= e($row['product']->name) ?>"
@@ -26,6 +27,7 @@
                         <td><?= e(money($row['subtotal'])) ?></td>
                         <td>
                             <form action="/cart/remove" method="post">
+                                <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
                                 <input type="hidden" name="product_id" value="<?= e($row['product']->id) ?>">
                                 <button type="submit">Удалить</button>
                             </form>

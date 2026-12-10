@@ -2,12 +2,15 @@
 
 use App\Controller\CartController;
 use App\Controller\CatalogController;
+use App\Controller\CheckoutController;
 use App\Controller\ErrorController;
 use App\Controller\HomeController;
 use App\Core\Router;
 use App\Core\View;
+use App\Repository\OrderRepository;
 use App\Repository\ProductRepository;
 use App\Service\CartService;
+use App\Service\OrderValidator;
 
 // Встроенный сервер PHP отдаёт публичные стили и логотип напрямую.
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -21,6 +24,7 @@ require $root . '/src/Core/helpers.php';
 require $root . '/config/routes.php';
 
 session_start();
+$_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
 
 $page = readJson($root . '/dataset/pages.json');
 $products = new ProductRepository(
@@ -38,6 +42,17 @@ $view = new View($root . '/views', $page['store_name'], $cart->summary()['count'
 $error = new ErrorController($view);
 $catalog = new CatalogController($view, $products, $error);
 $cartController = new CartController($view, $cart);
+$methods = array_column(readJson($root . '/dataset/delivery_methods.json'), null, 'id');
+$orders = new OrderRepository($root . '/var/orders.json', $root . '/dataset/orders_seed.json');
+$checkout = new CheckoutController(
+    $view,
+    $cart,
+    $methods,
+    new OrderValidator(),
+    $orders,
+    $error,
+    $_SESSION['csrf_token']
+);
 
 $routes = loadRoutes($root . '/dataset/routes.csv', [
     'HomeController' => new HomeController($view, $page),
@@ -47,6 +62,7 @@ $routes = loadRoutes($root . '/dataset/routes.csv', [
 
 $routes = addCatalogRoutes($routes, $catalog);
 $routes = addCartRoutes($routes, $cartController);
+$routes = addCheckoutRoutes($routes, $checkout);
 
 $router = new Router($routes, Closure::fromCallable([$error, 'notFound']));
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

@@ -40,3 +40,11 @@ function addCartRoutes(array $routes, App\Controller\CartController $cart): arra
     $routes['/cart/remove']['POST'] = [$cart, 'remove'];
     return $routes;
 }
+
+function addCheckoutRoutes(array $routes, App\Controller\CheckoutController $checkout): array
+{
+    $routes['/checkout']['GET'] = [$checkout, 'show'];
+    $routes['/checkout']['POST'] = [$checkout, 'create'];
+    $routes['/checkout/success']['GET'] = [$checkout, 'success'];
+    return $routes;
+}

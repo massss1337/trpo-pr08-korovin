@@ -19,3 +19,9 @@ form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 12px
 label { display: flex; flex-direction: column; gap: 4px; }
 select, button { font: inherit; padding: 6px 9px; }
 button { cursor: pointer; }
+
+input { font: inherit; padding: 6px 9px; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 9px; border-bottom: 1px solid #dfe6f0; text-align: left; }
+.table-scroll { overflow-x: auto; }
+.notice { padding: 10px; background: #e8f0fc; border-radius: 8px; }

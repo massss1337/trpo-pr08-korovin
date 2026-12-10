@@ -14,10 +14,14 @@
             <?= e($storeName) ?>
         </a>
         <a href="/catalog">Каталог</a>
+        <a href="/cart">Корзина (<?= e($cartCount) ?>)</a>
         <a href="/about">О магазине</a>
     </nav>
 </header>
 <main>
+    <?php if ($flash !== null): ?>
+        <p class="notice" role="status"><?= e($flash) ?></p>
+    <?php endif; ?>
     <?php require $templatePath; ?>
 </main>
 </body>

@@ -29,6 +29,7 @@
             <h2><a href="/product?id=<?= e($product->id) ?>"><?= e($product->name) ?></a></h2>
             <p><?= e($product->category->name) ?></p>
             <p><?= e(money($product->price)) ?> · Осталось <?= e($product->stock) ?></p>
+            <?php require __DIR__ . '/cart-add.php'; ?>
         </article>
     <?php endforeach; ?>
 </section>
